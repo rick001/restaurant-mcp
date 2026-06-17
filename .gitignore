@@ -1,0 +1,3 @@
+node_modules/
+db/restaurant.db
+.env

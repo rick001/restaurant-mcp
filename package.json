@@ -1,0 +1,37 @@
+{
+  "name": "restaurant-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Spice Garden restaurant operations — orders, inventory, tables, and sales — with an optional OpenRouter-powered chat client",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "restaurant-mcp": "./server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "chat": "node client.js",
+    "seed": "node db/seed.js",
+    "prepare:db": "node db/seed.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "restaurant",
+    "sqlite",
+    "ai-assistant",
+    "openrouter",
+    "inventory",
+    "pos"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "better-sqlite3": "^12.11.1",
+    "openai": "^6.43.0",
+    "zod": "^4.4.3"
+  }
+}
