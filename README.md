@@ -75,7 +75,7 @@ Add to your MCP config:
   "mcpServers": {
     "restaurant": {
       "command": "node",
-      "args": ["D:/Projects/restaurant-mcp/server.js"]
+      "args": ["/absolute/path/to/restaurant-mcp/server.js"]
     }
   }
 }
