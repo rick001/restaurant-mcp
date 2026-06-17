@@ -9,9 +9,8 @@
   },
   "scripts": {
     "start": "node server.js",
-    "chat": "node client.js",
-    "seed": "node db/seed.js",
-    "prepare:db": "node db/seed.js"
+    "chat": "node --env-file=.env client.js",
+    "seed": "node db/seed.js"
   },
   "keywords": [
     "mcp",
@@ -26,7 +25,7 @@
   "author": "",
   "license": "ISC",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.6.0"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

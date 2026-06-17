@@ -1,8 +1,11 @@
 import Database from "better-sqlite3";
-import { mkdirSync } from "fs";
+import { mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-mkdirSync("./db", { recursive: true });
-const db = new Database("./db/restaurant.db");
+const dbDir = dirname(fileURLToPath(import.meta.url));
+mkdirSync(dbDir, { recursive: true });
+const db = new Database(join(dbDir, "restaurant.db"));
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS menu_items (
@@ -63,13 +66,13 @@ tableData.forEach(t => insertTable.run(...t));
 db.exec(`DELETE FROM inventory;`);
 const inventoryData = [
   [1, "Chicken",       5.5,  "kg",     10],
-  [2, "Paneer",        2.0,  "kg",     5],
-  [3, "Rice",          8.0,  "kg",     10],
-  [4, "Flour (Maida)", 3.0,  "kg",     5],
-  [5, "Mango Pulp",    1.0,  "litre",  3],
+  [2, "Paneer",        2,    "kg",     5],
+  [3, "Rice",          8,    "kg",     10],
+  [4, "Flour (Maida)", 3,    "kg",     5],
+  [5, "Mango Pulp",    1,    "litre",  3],
   [6, "Milk",          4.5,  "litre",  5],
   [7, "Ghee",          0.8,  "kg",     2],
-  [8, "Tomatoes",      12.0, "kg",     8],
+  [8, "Tomatoes",      12,   "kg",     8],
 ];
 const insertInv = db.prepare("INSERT INTO inventory VALUES (?,?,?,?,?)");
 inventoryData.forEach(i => insertInv.run(...i));
